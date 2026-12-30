@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你是什么系长相？长相风格自测</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff5f7 0%,#ffeef2 45%,#f3efff 100%);min-height:100vh;color:#3a2e35}
+  .wrap{max-width:480px;margin:0 auto;padding:24px 18px 48px}
+  .badge{display:inline-block;background:#3a2e35;color:#fff;font-size:12px;letter-spacing:2px;padding:5px 12px;border-radius:99px}
+  h1{font-size:34px;line-height:1.25;margin:16px 0 10px;font-weight:900}
+  h1 .hl{color:#e8447c}
+  .sub{font-size:15px;line-height:1.7;color:#7a6a72}
+  .tags{margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:#fff;border:1.5px solid #f3c6d4;color:#c73a68;font-size:13px;font-weight:700;padding:6px 13px;border-radius:99px}
+  .card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(232,68,124,.10);margin-top:18px}
+  .meta{display:flex;gap:10px;margin-top:16px}
+  .meta div{flex:1;background:#fff7f9;border-radius:14px;padding:12px;text-align:center}
+  .meta b{display:block;font-size:18px;color:#e8447c}
+  .meta small{font-size:12px;color:#9a8891}
+  .btn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(90deg,#e8447c,#f06a9b);color:#fff;font-size:18px;font-weight:800;padding:17px;border-radius:99px;margin-top:22px;box-shadow:0 8px 20px rgba(232,68,124,.35)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;color:#e8447c;border:2px solid #f3c6d4;box-shadow:none}
+  .note{font-size:12px;color:#b09aa4;text-align:center;margin-top:14px;line-height:1.6}
+  .progress{height:8px;background:#f6dce4;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#e8447c,#f6a5c0);border-radius:99px;transition:width .35s}
+  .qnum{font-size:13px;color:#c73a68;font-weight:800;letter-spacing:1px}
+  .qtext{font-size:22px;font-weight:900;line-height:1.45;margin:12px 0 20px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #f1dde3;border-radius:16px;padding:16px 18px;font-size:16px;font-weight:600;color:#3a2e35;margin-bottom:12px;cursor:pointer;line-height:1.5}
+  .opt:active,.opt.sel{border-color:#e8447c;background:#fff0f4}
+  .back{background:none;border:none;color:#b09aa4;font-size:14px;cursor:pointer;margin-top:6px;padding:6px 0}
+  /* result */
+  .rcard{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 16px 40px rgba(58,46,53,.14);margin-top:18px}
+  .rhead{padding:30px 24px 24px;text-align:center;color:#fff}
+  .rhead .sys{font-size:13px;letter-spacing:4px;opacity:.9}
+  .rhead .big{font-size:52px;font-weight:900;margin:8px 0 4px;letter-spacing:2px}
+  .rhead .dan{font-size:16px;font-weight:700;background:rgba(255,255,255,.25);display:inline-block;padding:5px 16px;border-radius:99px}
+  .rbody{padding:22px 24px 26px}
+  .kw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+  .kw span{background:#fff0f4;color:#c73a68;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px}
+  .desc{font-size:15px;line-height:1.8;color:#5c4c54}
+  .axis{margin:20px 0 4px}
+  .axis .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#7a6a72;margin-bottom:7px}
+  .axis .bar{height:12px;background:#f6dce4;border-radius:99px;overflow:hidden}
+  .axis .bar i{display:block;height:100%;background:linear-gradient(90deg,#f6a5c0,#e8447c);border-radius:99px}
+  .sec{margin-top:20px}
+  .sec h3{font-size:16px;margin-bottom:8px}
+  .sec p{font-size:14.5px;line-height:1.8;color:#5c4c54;background:#fff7f9;border-radius:14px;padding:13px 15px}
+  .shot{margin-top:22px;text-align:center;font-size:14px;font-weight:800;color:#e8447c;background:#fff0f4;border:1.5px dashed #f0a8c0;border-radius:14px;padding:14px;line-height:1.7}
+  .hidden{display:none}
+  .toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:#3a2e35;color:#fff;font-size:14px;padding:11px 22px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="home">
+    <span class="badge">长相风格自测</span>
+    <h1>你是什么系<br><span class="hl">长相</span>？</h1>
+    <p class="sub">猫系、犬系、狐系、兔系、鹿系……12道题测出你的风格标签，顺带判定淡颜还是浓颜，再附上适合你的妆容、发型和穿搭方向。</p>
+    <div class="tags"><span>猫系</span><span>犬系</span><span>狐系</span><span>兔系</span><span>鹿系</span><span>淡颜 / 浓颜</span></div>
+    <div class="card">
+      <div class="meta">
+        <div><b>12题</b><small>约1分钟</small></div>
+        <div><b>5种</b><small>风格标签</small></div>
+        <div><b>3项</b><small>变美建议</small></div>
+      </div>
+      <button class="btn" onclick="start()">开始测试</button>
+      <p class="note">凭第一感觉选，不用纠结<br>本测试为趣味风格参考，不打分、不评判长相</p>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="hidden">
+    <span class="qnum" id="qnum">第 1 / 12 题</span>
+    <div class="progress"><i id="bar" style="width:8%"></i></div>
+    <div class="card">
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+      <button class="back" id="backBtn" onclick="back()">← 上一题</button>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="hidden">
+    <span class="badge">你的测试结果</span>
+    <div class="rcard" id="rcard">
+      <div class="rhead" id="rhead">
+        <div class="sys">你 是</div>
+        <div class="big" id="rbig">猫系</div>
+        <span class="dan" id="rdan">淡颜</span>
+      </div>
+      <div class="rbody">
+        <div class="kw" id="rkw"></div>
+        <p class="desc" id="rdesc"></p>
+        <div class="axis">
+          <div class="lab"><span>淡颜</span><span id="raxislab"></span><span>浓颜</span></div>
+          <div class="bar"><i id="raxis"></i></div>
+        </div>
+        <div class="sec"><h3>💄 适合你的妆容</h3><p id="rmakeup"></p></div>
+        <div class="sec"><h3>💇 适合你的发型</h3><p id="rhair"></p></div>
+        <div class="sec"><h3>👗 适合你的穿搭</h3><p id="routfit"></p></div>
+        <div class="sec"><h3>⚠️ 小避雷</h3><p id="rav"></p></div>
+        <div class="shot">📸 截图保存这张结果卡<br>发给闺蜜，看看她是什么系</div>
+      </div>
+    </div>
+    <button class="btn" onclick="copyShare()">复制分享文案</button>
+    <button class="btn ghost" onclick="restart()">再测一次</button>
+    <p class="note">趣味测试，结果仅供风格参考<br>每个人都有自己好看的样子</p>
+  </section>
+
+</div>
+<div class="toast" id="toast">已复制，去粘贴分享吧</div>
+
+<script>
+// 每题选项: [文案, 动物系, 淡浓分(-2淡 ~ +2浓)]
+var Q = [
+ ["照镜子时，你的眼睛更像哪种感觉？",[
+   ["眼尾微微上挑，看人有点距离感","cat",1],
+   ["圆圆的，笑起来弯成月牙","dog",-1],
+   ["细长上扬，眼神很勾人","fox",2],
+   ["又大又圆，水汪汪的","rabbit",-2]]],
+ ["你的脸型轮廓更接近？",[
+   ["下巴偏尖，线条干净利落","cat",0],
+   ["脸颊有肉感，轮廓圆润","dog",-1],
+   ["颧骨和下颌线比较明显","fox",1],
+   ["脸小而窄，五官很精致","deer",-1]]],
+ ["你的眉毛天生是什么样？",[
+   ["眉峰明显，带一点英气","cat",1],
+   ["平缓柔和，没什么攻击性","dog",-2],
+   ["细长上挑，弧度大","fox",2],
+   ["淡淡的，颜色偏浅","rabbit",-2]]],
+ ["你的嘴唇更像？",[
+   ["唇形清晰，嘴角微微上扬","cat",1],
+   ["饱满圆润，笑起来很甜","dog",0],
+   ["偏薄，唇峰锐利","fox",1],
+   ["小巧，唇色天生偏淡","deer",-2]]],
+ ["朋友对你的第一印象通常是？",[
+   ["高冷，不太好接近","cat",0],
+   ["亲切好相处，元气满满","dog",-1],
+   ["有气场，看起来很聪明","fox",1],
+   ["温柔安静，像邻家姐姐","deer",-1]]],
+ ["你素颜出门的状态是？",[
+   ["五官还是很立体，不化妆也行","fox",2],
+   ["清清淡淡的，气色靠唇色撑","rabbit",-2],
+   ["眉眼有神，涂个口红就够了","cat",1],
+   ["皮肤状态好时特别显小","dog",-1]]],
+ ["拍照时你最自然的表情是？",[
+   ["不笑，微微抬下巴看镜头","cat",0],
+   ["大笑，眼睛都眯起来","dog",-1],
+   ["侧脸或回头，眼神带故事","fox",1],
+   ["抿嘴微笑，头微微歪","rabbit",-2]]],
+ ["你的鼻子更像？",[
+   ["鼻梁挺直，线条感强","deer",0],
+   ["小巧圆润，鼻头有肉","dog",-1],
+   ["高而窄，侧面很立体","fox",2],
+   ["不算高，但很秀气","rabbit",-2]]],
+ ["你平时最爱化的妆是？",[
+   ["眼线拉长，强调眼尾","cat",1],
+   ["腮红打重，营造氛围感","dog",-1],
+   ["红唇或深色眼影，气场全开","fox",2],
+   ["伪素颜，几乎看不出化了妆","deer",-2]]],
+ ["你的发质和发量？",[
+   ["头发顺直，贴头皮也好看","cat",0],
+   ["蓬松柔软，发量显多","dog",-1],
+   ["发色深、发质硬，很有质感","fox",1],
+   ["细软发，颜色偏浅","rabbit",-2]]],
+ ["穿衣服时你最常选的风格？",[
+   ["黑白灰简约，剪裁利落","cat",1],
+   ["卫衣牛仔裤，休闲舒服","dog",-1],
+   ["修身显身材，带点小性感","fox",2],
+   ["浅色系、针织、温柔风","deer",-2]]],
+ ["别人夸你时，最常说的一句是？",[
+   ["你长得好高级/有辨识度","cat",1],
+   ["你笑起来好治愈","dog",-1],
+   ["你气质好绝/好有女人味","fox",2],
+   ["你好可爱/好显小","rabbit",-2]]]
+];
+
+var R = {
+ cat:{name:"猫系",color:"linear-gradient(135deg,#3a2e35,#6b4a5a)",kw:["清冷","高级感","辨识度","距离感美人"],
+  desc:"你是典型的猫系长相：眉眼带一点距离感，不笑的时候清冷疏离，笑起来又有反差萌。你的好看不在甜，而在“有辨识度”——人群里一眼能记住的那种。",
+  makeup:"眼妆是你的主场：细长眼线+眼尾上挑，放大你的清冷感；底妆保持干净哑光，腮红轻扫颧骨外侧即可，别用太甜的粉色。唇色选豆沙、砖红、裸棕，气质立刻拉满。",
+  hair:"黑长直、法式刘海、锁骨发都和你绝配；想换风格试试大波浪卷发，清冷里带一点妩媚。避免太蓬松的羊毛卷，会冲淡你的高级感。",
+  outfit:"黑白灰、藏青、酒红是你的本命色；剪裁利落的西装、衬衫、吊带裙、皮质单品都能穿出气场。配饰选银色、珍珠，少而精。",
+  avoid:"别把妆化得太甜太幼态（大面积粉腮红+水光唇），会和你的骨相打架；也别留厚重齐刘海，会盖住你最好看的眉眼。"},
+ dog:{name:"犬系",color:"linear-gradient(135deg,#f59e4c,#f06a9b)",kw:["元气","治愈","亲和力","笑容杀手"],
+  desc:"你是犬系长相：圆润的轮廓+弯弯的笑眼，天生自带亲和力，笑起来感染力拉满。你的好看是“让人想靠近”的那种，越看越舒服。",
+  makeup:"腮红是你的灵魂：面中大面积扫蜜桃粉/杏色腮红，氛围感直接拉满；眼妆走下垂眼线+卧蚕，放大无辜感；唇色选水光感的蜜桃、番茄红，元气翻倍。",
+  hair:"蓬松的锁骨发、羊毛卷、丸子头、双马尾都很适合你；发色选暖棕、奶茶色更显亲和。头发越蓬松，你的元气感越强。",
+  outfit:"卫衣、针织开衫、牛仔、格纹、浅色系都是你的舒适区；学院风、休闲风、甜酷风都能驾驭。亮色单品放心穿，你压得住。",
+  avoid:"别化太浓的烟熏妆和大红唇，会显得和你的气质违和；也别穿过于成熟的职业装，容易显老气。"},
+ fox:{name:"狐系",color:"linear-gradient(135deg,#b02a4a,#e8447c)",kw:["明艳","气场","女人味","一眼惊艳"],
+  desc:"你是狐系长相：五官立体、眼神勾人，天生带气场。你的好看是“明艳”型的，不需要刻意打扮，站在那里就很有存在感。",
+  makeup:"浓妆是你的主场：上扬眼线+大地色/酒红色眼影，红唇、砖红唇随便涂都好看；修容和高光大胆用，骨相优势全发挥出来。淡妆反而会浪费你的五官。",
+  hair:"大波浪、黑长卷、侧分长发最衬你；发色选深棕、黑茶、酒红。头发越有光泽感，气场越强。",
+  outfit:"修身连衣裙、吊带、皮裙、丝绒、亮片都适合你；颜色选正红、黑色、宝蓝这种饱和色。你的身材和气质，值得被看见。",
+  avoid:"别走太幼态的甜妹路线（粉色蓬蓬裙+双马尾），会压住你的气场；妆容也别太淡，容易显得没精神。"},
+ rabbit:{name:"兔系",color:"linear-gradient(135deg,#f6a5c0,#f9c6d8)",kw:["软萌","显小","无辜感","甜妹本妹"],
+  desc:"你是兔系长相：大眼睛+小巧五官，天生显小，软软糯糯的无辜感拉满。你的好看是“想保护”的那种，甜度超标。",
+  makeup:"伪素颜妆最适合你：轻薄底妆+粉色腮红扫在眼下，卧蚕画明显一点；眼线只画眼尾一小截，睫毛刷翘；唇色选奶茶粉、蜜桃粉，水光感最佳。",
+  hair:"齐刘海、空气刘海、双马尾、麻花辫、丸子头都是你的本命；发色选浅棕、奶茶、粉棕，越浅越显嫩。",
+  outfit:"浅色系、针织、蕾丝、蝴蝶结、短裙、玛丽珍鞋——甜妹元素放心堆。奶油黄、婴儿粉、天蓝都是你的颜色。",
+  avoid:"别化大浓妆和深色口红，会显老显凶；也别穿太成熟的黑色职业装，和你的气质完全不搭。"},
+ deer:{name:"鹿系",color:"linear-gradient(135deg,#7ba889,#a8c3a0)",kw:["温柔","清透","邻家感","耐看型"],
+  desc:"你是鹿系长相：五官精致清透，气质温柔干净，像林间小鹿一样让人心生好感。你的好看是“耐看”型的，越看越有味道。",
+  makeup:"清透感是关键：水光底妆+淡淡的杏色腮红，眼妆只强调睫毛和卧蚕；唇色选豆沙粉、奶茶色。妆越淡，你的清透感越强。",
+  hair:"黑长直、微卷长发、低马尾、半扎发都很适合你；发色选自然黑、深棕。头发顺滑有光泽，就是你最好的配饰。",
+  outfit:"白衬衫、针织裙、浅色连衣裙、棉麻质地——温柔干净的单品都写着你的名字。森系、文艺风、简约风随便选。",
+  avoid:"别化太浓太艳的妆，会盖住你的清透感；也别穿大面积荧光色和夸张图案，会破坏你的温柔氛围。"}
+};
+
+var idx=0, answers=[];
+function show(id){["home","quiz","result"].forEach(function(s){document.getElementById(s).classList.toggle("hidden",s!==id)})}
+function start(){idx=0;answers=[];show("quiz");render()}
+function restart(){show("home")}
+function render(){
+  var q=Q[idx];
+  document.getElementById("qnum").textContent="第 "+(idx+1)+" / "+Q.length+" 题";
+  document.getElementById("bar").style.width=((idx+1)/Q.length*100)+"%";
+  document.getElementById("qtext").textContent=q[0];
+  document.getElementById("backBtn").style.visibility=idx===0?"hidden":"visible";
+  var box=document.getElementById("opts");box.innerHTML="";
+  q[1].forEach(function(o,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=o[0];
+    b.onclick=function(){answers[idx]=i;idx++;if(idx<Q.length){render()}else{finish()}};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function back(){if(idx>0){idx--;render()}}
+var shareText="";
+function finish(){
+  var score={cat:0,dog:0,fox:0,rabbit:0,deer:0},axis=0;
+  answers.forEach(function(a,i){var o=Q[i][1][a];score[o[1]]++;axis+=o[2]});
+  var best="cat";Object.keys(score).forEach(function(k){if(score[k]>score[best])best=k});
+  var r=R[best];
+  // axis 范围约 -24~+24，映射到 5%~95%
+  var pct=Math.max(5,Math.min(95,Math.round((axis+24)/48*100)));
+  var dan = pct<42?"淡颜":(pct>58?"浓颜":"淡浓之间 · 可盐可甜");
+  document.getElementById("rhead").style.background=r.color;
+  document.getElementById("rbig").textContent=r.name;
+  document.getElementById("rdan").textContent=dan;
+  document.getElementById("rkw").innerHTML=r.kw.map(function(k){return "<span>"+k+"</span>"}).join("");
+  document.getElementById("rdesc").textContent=r.desc;
+  document.getElementById("raxis").style.width=pct+"%";
+  document.getElementById("raxislab").textContent=dan;
+  document.getElementById("rmakeup").textContent=r.makeup;
+  document.getElementById("rhair").textContent=r.hair;
+  document.getElementById("routfit").textContent=r.outfit;
+  document.getElementById("rav").textContent=r.avoid;
+  shareText="我测出来是【"+r.name+" · "+dan+"】！"+r.kw.join("、")+"。你是什么系长相？快来测测看～";
+  show("result");window.scrollTo(0,0);
+}
+function copyShare(){
+  var done=function(){var t=document.getElementById("toast");t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareText).then(done).catch(function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=shareText;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+</script>
+</body>
+</html>
